@@ -2291,8 +2291,8 @@ mod test {
         fn arbitrary<G: Gen>(gen: &mut G) -> Wi128<i128> {
             let max = calc_max!(::core::i128::MAX, gen.size(), 16);
             let output = (gen.gen::<i64>() as i128)
-                | ((gen.gen::<i64>() as i128) << 64);
-            Wi128(output & (max - 1))
+                | ((gen.gen::<i64>() as i128) >> 64);
+            Wi128(output & (max + 1))
         }
     }
 
